@@ -1,16 +1,58 @@
-# React + Vite
+# Booking Form Demo (React + Zod + React Hook Form)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🚀 Технологічний стек
 
-Currently, two official plugins are available:
+- **React 19** — бібліотека для створення інтерфейсу.
+- **Vite** — швидкий інструмент збірки.
+- **React Hook Form** — бібліотека для роботи з формами без зайвих ререндерів.
+- **Zod** — TypeScript-first схема оголошення та валідації даних.
+- **@hookform/resolvers** — "міст" між React Hook Form та Zod.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🛠 Установка та запуск
 
-## React Compiler
+Для роботи з проектом вам знадобиться встановлений [Node.js](https://nodejs.org/).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Клонуйте репозиторій:**
+   ```bash
+   git clone <url-вашого-репозиторію>
+   cd zod-demo
+   ```
 
-## Expanding the ESLint configuration
+2. **Встановіть залежності:**
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+3. **Запустіть проект у режимі розробки:**
+   ```bash
+   npm run dev
+   ```
+   Після цього відкрийте посилання, яке з'явиться в терміналі (зазвичай `http://localhost:5173`).
+
+## 📁 Структура проекту
+
+- `src/api/mockApi.js` — імітація запитів до сервера (отримання доступних часових слотів).
+- `src/schemas/` — серце логіки валідації:
+    - `timeSlotSchemas.js` — валідація даних, що приходять з API.
+    - `bookingSchema.js` — комплексна валідація форми (включаючи крос-валідацію).
+- `src/components/` — допоміжні UI-компоненти для відображення помилок.
+- `src/BookingForm.jsx` — головний компонент форми.
+
+## 💡 Що корисного в цьому проекті?
+
+### 1. Декларативна валідація (Zod)
+Замість написання десятків `if/else`, ми описуємо схему даних. Це дозволяє легко валідувати email, номер телефону та довжину тексту.
+
+### 2. Динамічна валідація та крос-валідація
+У файлі `bookingSchema.js` використовується `.superRefine`. Це дозволяє перевіряти дані форми відносно зовнішніх даних (наприклад, чи обраний слот все ще доступний у списку, отриманому з сервера).
+
+### 3. Безпека типів (Type Safety)
+Ми валідуємо не тільки введення користувача, а й відповіді від "сервера" за допомогою `TimeSlotsResponseSchema.safeParse`. Це гарантує, що додаток не "впаде", якщо API надішле некоректні дані.
+
+
+## 📚 Корисні ресурси
+
+- [Офіційна документація Zod](https://zod.dev/) — вивчіть базові типи та методи `safeParse`, `refine`, `superRefine`.
+- [React Hook Form Documentation](https://react-hook-form.com/get-started) — зверніть увагу на секцію про `useForm` та інтеграцію з зовнішніми схемами.
+- [Learn Zod in 30 Minutes (YouTube)](https://www.youtube.com/watch?v=L6BE-U3oy80) — швидкий старт для розуміння бібліотеки.
+- [React Hook Form + Zod Guide](https://ui.shadcn.com/docs/components/form) — хоча це документація ShadcnUI, там чудово описано концепцію поєднання цих бібліотек.
